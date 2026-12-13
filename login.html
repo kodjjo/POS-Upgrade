@@ -1,0 +1,30 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Sign in – POS Pay</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;500;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="styles/style.css">
+<link rel="stylesheet" href="styles/auth.css">
+</head>
+<body>
+<main class="lg">
+  <div class="lg-card">
+    <div class="lg-logo"><b id="lb">P</b><h1 id="ln">POS Pay</h1></div>
+    <p class="lg-sub">Choose your name, then enter your PIN.</p>
+    <div class="lg-who" id="who" role="radiogroup" aria-label="Cashier"></div>
+    <div class="lg-dots" id="dots" role="img"></div>
+    <div class="lg-msg" id="msg" role="alert"></div>
+    <div class="lg-pad" id="pad"></div>
+  </div>
+</main>
+<div class="lg-pop" id="pop" role="status" hidden>
+  <div><b>Demo PIN: 1234</b><span>Change it later in Settings.</span></div>
+  <button type="button" id="popx">Got it</button>
+</div>
+<script src="scripts/common.js"></script>
+<script src="scripts/login.js"></script>
+</body>
+</html>

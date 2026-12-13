@@ -1,0 +1,19 @@
+.c-bar{display:flex;gap:12px;align-items:center;justify-content:space-between;flex-wrap:wrap;margin-bottom:14px}
+.c-bar .cats{margin:0}
+.c-bar select{height:38px;border:1px solid var(--line);border-radius:10px;padding:0 10px;background:var(--surface);color:var(--ink)}
+.c-who{display:flex;align-items:center;gap:10px}
+.c-who i{width:36px;height:36px;border-radius:50%;background:var(--tile);color:var(--teal);display:grid;place-items:center;font-style:normal;font-weight:800;font-size:13px;flex-shrink:0}
+.c-who b{display:block;font-size:14px}
+.c-who small{color:var(--muted);font-size:12px}
+.d-tag.vip{background:var(--orange-bg);color:var(--orange)}
+.d-tag.regular{background:var(--tile);color:var(--teal)}
+.d-tag.new{background:var(--surface2);color:var(--muted)}
+.c-form{text-align:left}
+.c-form h3{text-align:left;margin-bottom:14px}
+.c-form label{display:block;font-weight:700;font-size:14px;margin:12px 0 4px}
+.c-form input{width:100%;height:40px;border:1px solid var(--line);border-radius:10px;padding:0 12px;background:var(--surface2)}
+.c-form .err{color:var(--danger);font-size:13px;min-height:18px;margin-top:4px}
+.c-act{display:flex;gap:10px;margin-top:16px}
+.c-act button{flex:1;padding:12px;border-radius:10px;font-weight:800;border:1.5px solid var(--teal);background:none}
+.c-act .go{background:var(--teal);color:#fff}
+.c-act .go:hover{background:var(--teal-d)}

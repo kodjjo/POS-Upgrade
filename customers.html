@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>POS Pay – Customers</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;500;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="styles/style.css">
+<link rel="stylesheet" href="styles/dashboard.css">
+<link rel="stylesheet" href="styles/customers.css">
+</head>
+<body>
+<div class="app dash">
+  <header>
+    <div class="logo"><b>₵</b><span>POS Pay<small>Daily cashier assistant</small></span></div>
+    <div class="search"><input id="q" type="text" placeholder="Search" aria-label="Search customers"><button type="button" id="sbtn" aria-label="Search"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5"/><path d="M20 20l-4.8-4.8"/></svg></button></div>
+    <div class="who">
+      <select aria-label="Cashier"><option>Evan Gibson</option><option>Kodjo Walker</option><option>Jessica Bailey</option><option>Harrison Smith</option><option>Sadie Parker</option></select>
+      <div class="avatar" aria-hidden="true">EG</div>
+    </div>
+  </header>
+  <nav aria-label="Main">
+    <button aria-label="Dashboard" onclick="location.href='dashboard.html'"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="7" height="9" rx="1"/><rect x="14" y="3" width="7" height="5" rx="1"/><rect x="14" y="12" width="7" height="9" rx="1"/><rect x="3" y="16" width="7" height="5" rx="1"/></svg><span class="lbl">Dashboard</span></button>
+    <button aria-label="Products" onclick="location.href='index.html'"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M21 8l-9-5-9 5v8l9 5 9-5z"/><path d="M3 8l9 5 9-5M12 13v8"/></svg><span class="lbl">Products</span></button>
+    <button aria-current="page" aria-label="Customers"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="9" cy="8" r="3.5"/><path d="M2.5 20c0-3.6 2.9-6 6.5-6s6.5 2.4 6.5 6"/><path d="M16 4.7a3.5 3.5 0 010 6.6M18 14.4c2.2.7 3.5 2.6 3.5 5.6"/></svg><span class="lbl">Customers</span></button>
+    <button aria-label="Report" onclick="location.href='report.html'"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20V11M10 20V4M16 20v-6M22 20H2"/></svg><span class="lbl">Report</span></button>
+    <button class="last" aria-label="Settings"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="3.2"/><path d="M12 2.5v3M12 18.5v3M2.5 12h3M18.5 12h3M5.3 5.3l2.1 2.1M16.6 16.6l2.1 2.1M5.3 18.7l2.1-2.1M16.6 7.4l2.1-2.1"/></svg><span class="lbl">Settings</span></button>
+    <button aria-label="Logout"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 21H5a2 2 0 01-2-2V5a2 2 0 012-2h4M16 17l5-5-5-5M21 12H9"/></svg><span class="lbl">Logout</span></button>
+  </nav>
+  <main>
+    <div class="d-top">
+      <div><h1>Customers</h1><p>People who shop with you · Sample data</p></div>
+      <button class="d-btn" id="add" style="border:0">Add customer</button>
+    </div>
+    <div class="d-stats" id="stats"></div>
+    <section class="d-panel">
+      <div class="c-bar">
+        <div class="cats" id="chips" role="group" aria-label="Filter by customer type"></div>
+        <label>Sort by <select id="sort"><option value="name">Name</option><option value="spent">Total spent</option><option value="last">Last visit</option></select></label>
+      </div>
+      <div class="d-wrap"><table class="d-table"><thead><tr><th>Customer</th><th>Phone</th><th>Orders</th><th>Total spent</th><th>Last visit</th><th>Type</th></tr></thead><tbody id="rows"></tbody></table></div>
+    </section>
+  </main>
+</div>
+<div class="modal" id="modal" role="dialog" aria-modal="true" aria-label="Add customer">
+  <form class="receipt c-form" id="f" novalidate>
+    <h3>Add customer</h3>
+    <label for="n">Name</label><input id="n" autocomplete="off">
+    <label for="p">Phone</label><input id="p" type="tel" placeholder="+233 24 123 4567" autocomplete="off">
+    <label for="e">Email (optional)</label><input id="e" type="email" autocomplete="off">
+    <div class="err" id="err" role="alert"></div>
+    <div class="c-act"><button type="button" id="cancel">Cancel</button><button type="submit" class="go">Save customer</button></div>
+  </form>
+</div>
+<script src="scripts/common.js"></script>
+<script src="scripts/customers.js"></script>
+</body>
+</html>

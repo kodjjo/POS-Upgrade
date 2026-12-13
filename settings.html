@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>POS Pay – Settings</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;500;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="styles/style.css">
+<link rel="stylesheet" href="styles/dashboard.css">
+<link rel="stylesheet" href="styles/settings.css">
+</head>
+<body>
+<div class="app dash">
+  <header>
+    <div class="logo"><b>₵</b><span>POS Pay<small>Daily cashier assistant</small></span></div>
+    <div></div>
+    <div class="who">
+      <select aria-label="Cashier"><option>Evan Gibson</option><option>Kodjo Walker</option><option>Jessica Bailey</option><option>Harrison Smith</option><option>Sadie Parker</option></select>
+      <div class="avatar" aria-hidden="true">EG</div>
+    </div>
+  </header>
+  <nav aria-label="Main">
+    <button aria-label="Dashboard" onclick="location.href='dashboard.html'"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="7" height="9" rx="1"/><rect x="14" y="3" width="7" height="5" rx="1"/><rect x="14" y="12" width="7" height="9" rx="1"/><rect x="3" y="16" width="7" height="5" rx="1"/></svg><span class="lbl">Dashboard</span></button>
+    <button aria-label="Products" onclick="location.href='index.html'"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M21 8l-9-5-9 5v8l9 5 9-5z"/><path d="M3 8l9 5 9-5M12 13v8"/></svg><span class="lbl">Products</span></button>
+    <button aria-label="Customers" onclick="location.href='customers.html'"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="9" cy="8" r="3.5"/><path d="M2.5 20c0-3.6 2.9-6 6.5-6s6.5 2.4 6.5 6"/><path d="M16 4.7a3.5 3.5 0 010 6.6M18 14.4c2.2.7 3.5 2.6 3.5 5.6"/></svg><span class="lbl">Customers</span></button>
+    <button aria-current="page" aria-label="Report"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20V11M10 20V4M16 20v-6M22 20H2"/></svg><span class="lbl">Report</span></button>
+    <button class="last" aria-label="Settings"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="3.2"/><path d="M12 2.5v3M12 18.5v3M2.5 12h3M18.5 12h3M5.3 5.3l2.1 2.1M16.6 16.6l2.1 2.1M5.3 18.7l2.1-2.1M16.6 7.4l2.1-2.1"/></svg><span class="lbl">Settings</span></button>
+    <button aria-label="Logout"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 21H5a2 2 0 01-2-2V5a2 2 0 012-2h4M16 17l5-5-5-5M21 12H9"/></svg><span class="lbl">Logout</span></button>
+  </nav>
+  <main>
+    <form id="sf" novalidate>
+    <div class="d-top">
+      <div><h1>Settings</h1><p>Changes apply on every page.</p></div>
+      <button class="d-btn" type="submit" style="border:0">Save changes</button>
+    </div>
+    <div class="s-msg" id="sm" role="alert"></div>
+    <div class="s-grid">
+      <section class="d-panel"><h2>Shop details</h2>
+        <label class="s-field"><span>Shop name</span><input id="shop" autocomplete="off"></label>
+        <label class="s-field"><span>Address</span><input id="addr" autocomplete="off"></label>
+        <label class="s-field"><span>Phone</span><input id="phone" type="tel" autocomplete="off"></label>
+        <label class="s-field"><span>Message at the bottom of receipts</span><input id="foot" autocomplete="off"></label>
+      </section>
+      <section class="d-panel"><h2>Sales</h2>
+        <div class="s-two">
+          <label class="s-field"><span>Currency symbol</span><input id="cur" maxlength="4" autocomplete="off"></label>
+          <label class="s-field"><span>Tax rate (%)</span><input id="tax" type="number" min="0" max="50" step="0.5"></label>
+        </div>
+        <label class="s-field"><span>Maximum discount a cashier can give (%)</span><input id="maxd" type="number" min="0" max="100" step="1"></label>
+        <small class="s-note">Changing the currency changes the symbol only. Prices are not converted.</small>
+      </section>
+      <section class="d-panel"><h2>Appearance</h2>
+        <div class="cats" id="themes" role="group" aria-label="Theme"></div>
+        <small class="s-note">Automatic follows your device’s light or dark setting.</small>
+      </section>
+      <section class="d-panel"><h2>Restore defaults</h2>
+        <p class="s-note" style="margin:0 0 12px">Resets every setting on this page, including cashiers and PINs, and signs you out.</p>
+        <button type="button" class="s-btn danger" id="reset">Restore defaults</button>
+      </section>
+      <section class="d-panel wide"><h2>Cashiers</h2>
+        <div id="cl"></div>
+        <button type="button" class="s-btn" id="addc">Add cashier</button>
+        <small class="s-note">Each cashier signs in with a 4-digit PIN. You can’t rename or remove the cashier who is signed in.</small>
+      </section>
+    </div>
+    </form>
+  </main>
+</div>
+<div class="toast" id="toast" role="status"></div>
+<script src="scripts/common.js"></script>
+<script src="scripts/settings.js"></script>
+</body>
+</html>
